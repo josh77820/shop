@@ -27,6 +27,8 @@ for f in glob.glob("components/examples/c-*.tsx"):
     paths["reui/" + os.path.basename(f)[:-4]] = f
 for f in glob.glob("vendors/dice/examples/*.tsx"):
     paths["dice/" + os.path.basename(f)[:-4]] = f
+for f in glob.glob("vendors/craft/*.tsx"):  # 직접 만든 모션
+    paths["craft/" + os.path.basename(f)[:-4]] = f
 for v in ("magicui", "cult", "eldora", "aceternity", "reactbits"):
     for f in glob.glob(f"vendors/{v}/r/*-demo*.tsx") + glob.glob(f"vendors/{v}/r/features-section*.tsx"):
         paths[f"{v}/" + os.path.basename(f)[:-4]] = f

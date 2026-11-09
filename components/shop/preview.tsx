@@ -58,7 +58,7 @@ export function Preview({ k }: { k: string }) {
     <div ref={ref} className="flex min-h-44 w-full items-center justify-center overflow-auto p-5">
       {Comp ? (
         <Boundary>
-          <div className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300">
+          <div className="flex w-full justify-center motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300">
             <Comp />
           </div>
         </Boundary>

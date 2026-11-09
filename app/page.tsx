@@ -7,8 +7,8 @@ import { Preview, CodeView } from "@/components/shop/preview";
 import { ThemePicker } from "@/components/shop/theme-picker";
 import { useCart } from "@/lib/use-cart";
 
-type Vendor = "coss" | "reui" | "dice" | "magicui" | "cult" | "eldora" | "aceternity" | "reactbits";
-type Cand = { key: string; vendor: Vendor; name: string; title: string; desc?: string };
+type Vendor = "craft" | "coss" | "reui" | "dice" | "magicui" | "cult" | "eldora" | "aceternity" | "reactbits";
+type Cand = { key: string; vendor: Vendor; name: string; title: string; desc?: string; url?: string };
 type Part = { id: string; name: string; group: string; desc: string; refs?: { label: string; url: string }[]; candidates: Cand[] };
 
 const catalog = catalogJson as Part[];
@@ -16,6 +16,7 @@ const GROUPS = [...new Set(catalog.map((p) => p.group))];
 const TOTAL = new Set(catalog.flatMap((p) => p.candidates.map((c) => c.key))).size; // 여러 부품에 걸린 후보는 한 번만 셈
 const PAGE = 24;
 const VENDOR: Record<Vendor, { label: string; dot: string; url: (n: string) => string }> = {
+  craft: { label: "직접 만듦", dot: "bg-primary", url: () => "#" },
   coss: { label: "coss ui", dot: "bg-chart-1", url: () => "https://coss.com/ui/particles" },
   reui: { label: "ReUI", dot: "bg-chart-2", url: (n) => `https://reui.io/components/${n.replace(/^c-/, "").replace(/-\d+$/, "")}` },
   dice: { label: "Dice UI", dot: "bg-chart-3", url: (n) => `https://diceui.com/docs/components/${n.replace(/-demo$|-[a-z]+-demo$/, "")}` },
@@ -223,13 +224,14 @@ export default function Shop() {
                           {c.title || c.name}
                         </span>
                       </div>
+                      {c.vendor === "craft" && c.desc && <p className="mt-1 text-xs text-muted-foreground">{c.desc}</p>}
                       <div className="mt-2 flex items-center gap-1.5">
                         <code className="flex-1 truncate text-[10px] text-muted-foreground">{c.name}</code>
                         <button onClick={() => setCode(c.key)} className="rounded-md border bg-background px-2 py-1 text-xs transition-colors hover:bg-accent">
                           코드
                         </button>
-                        <a href={VENDOR[c.vendor].url(c.name)} target="_blank" rel="noreferrer" className="rounded-md border bg-background px-2 py-1 text-xs transition-colors hover:bg-accent">
-                          원본
+                        <a href={c.url ?? VENDOR[c.vendor].url(c.name)} target="_blank" rel="noreferrer" className="rounded-md border bg-background px-2 py-1 text-xs transition-colors hover:bg-accent">
+                          {c.vendor === "craft" ? "참고" : "원본"}
                         </a>
                         <button
                           onClick={() => toggle(part.id, c.key)}
