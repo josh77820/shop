@@ -9,14 +9,23 @@ BASE = {
     "magicui": "https://magicui.design/r/{}.json",
     "cult": "https://www.cult-ui.com/r/{}.json",
     "eldora": "https://www.eldoraui.site/r/{}.json",
+    "aceternity": "https://ui.aceternity.com/registry/{}.json",
+    "reactbits": "https://reactbits.dev/r/{}.json",
 }
-SCOPE = {"magicui": "@magicui/", "cult": "@cult-ui/", "eldora": "@eldoraui/"}
+SCOPE = {"magicui": "@magicui/", "cult": "@cult-ui/", "eldora": "@eldoraui/", "aceternity": "@aceternity/", "reactbits": "@react-bits/"}
+
+
+def default_want(x):
+    """이름을 안 주면 받을 항목: 혼자 그려지는 예시·블록"""
+    if vendor == "aceternity":
+        return x["type"] in ("registry:block", "registry:component")
+    if vendor == "reactbits":
+        return x["name"].endswith("-TS-TW")
+    return x["type"] in ("registry:example", "registry:component") and re.search(r"-demo(-\d+)?$", x["name"])
 
 vendor, index = sys.argv[1], json.load(open(sys.argv[2]))["items"]
 names_in_index = {x["name"] for x in index}
-want = sys.argv[3:] or [
-    x["name"] for x in index if x["type"] in ("registry:example", "registry:component") and re.search(r"-demo(-\d+)?$", x["name"])
-]
+want = sys.argv[3:] or [x["name"] for x in index if default_want(x)]
 out_dir = f"vendors/{vendor}/r"
 os.makedirs(out_dir, exist_ok=True)
 REUI_UI = {f[:-4] for f in os.listdir("vendors/reui/ui") if f.endswith(".tsx")}

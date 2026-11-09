@@ -1,19 +1,19 @@
 "use client";
 
-// shop: 부품마다 공개 레지스트리 후보(coss ui · ReUI 무료 · Dice UI · Magic UI · Cult UI · Eldora UI)를 고른 테마로 그려 보고 모아 둔다.
+// shop: 부품마다 공개 레지스트리 후보(coss ui · ReUI 무료 · Dice UI · Magic UI · Cult UI · Eldora UI · Aceternity · React Bits)를 고른 테마로 그려 보고 모아 둔다.
 import * as React from "react";
 import catalogJson from "@/lib/catalog.json";
 import { Preview, CodeView } from "@/components/shop/preview";
 import { ThemePicker } from "@/components/shop/theme-picker";
 import { useCart } from "@/lib/use-cart";
 
-type Vendor = "coss" | "reui" | "dice" | "magicui" | "cult" | "eldora";
+type Vendor = "coss" | "reui" | "dice" | "magicui" | "cult" | "eldora" | "aceternity" | "reactbits";
 type Cand = { key: string; vendor: Vendor; name: string; title: string; desc?: string };
-type Part = { id: string; name: string; group: string; desc: string; candidates: Cand[] };
+type Part = { id: string; name: string; group: string; desc: string; refs?: { label: string; url: string }[]; candidates: Cand[] };
 
 const catalog = catalogJson as Part[];
 const GROUPS = [...new Set(catalog.map((p) => p.group))];
-const TOTAL = catalog.reduce((a, p) => a + p.candidates.length, 0);
+const TOTAL = new Set(catalog.flatMap((p) => p.candidates.map((c) => c.key))).size; // 여러 부품에 걸린 후보는 한 번만 셈
 const PAGE = 24;
 const VENDOR: Record<Vendor, { label: string; dot: string; url: (n: string) => string }> = {
   coss: { label: "coss ui", dot: "bg-chart-1", url: () => "https://coss.com/ui/particles" },
@@ -22,6 +22,8 @@ const VENDOR: Record<Vendor, { label: string; dot: string; url: (n: string) => s
   magicui: { label: "Magic UI", dot: "bg-chart-4", url: (n) => `https://magicui.design/docs/components/${base(n)}` },
   cult: { label: "Cult UI", dot: "bg-chart-5", url: (n) => `https://www.cult-ui.com/docs/components/${base(n)}` },
   eldora: { label: "Eldora UI", dot: "bg-muted-foreground", url: (n) => `https://www.eldoraui.site/docs/components/${base(n)}` },
+  aceternity: { label: "Aceternity", dot: "bg-foreground", url: (n) => `https://ui.aceternity.com/components/${base(n)}` },
+  reactbits: { label: "React Bits", dot: "bg-destructive", url: () => "https://reactbits.dev" },
 };
 const VENDORS = Object.keys(VENDOR) as Vendor[];
 function base(n: string) {
@@ -150,6 +152,16 @@ export default function Shop() {
               {picks.length > 0 && <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs text-primary">모음 {picks.length}</span>}
             </div>
             <p className="mt-1 text-sm text-muted-foreground">{part.desc}</p>
+            {!!part.refs?.length && (
+              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="text-muted-foreground">레퍼런스</span>
+                {part.refs.map((r) => (
+                  <a key={r.url} href={r.url} target="_blank" rel="noreferrer" className="rounded-full border bg-card px-2.5 py-0.5 transition-colors hover:bg-accent">
+                    {r.label} ↗
+                  </a>
+                ))}
+              </div>
+            )}
             <textarea
               value={cart.partNotes[part.id] ?? ""}
               onChange={(e) => setPartNote(part.id, e.target.value)}
@@ -160,7 +172,7 @@ export default function Shop() {
           </section>
 
           <div className="mb-4 flex flex-wrap items-center gap-2">
-            <div role="tablist" aria-label="출처" className="inline-flex rounded-lg bg-muted p-1">
+            <div role="tablist" aria-label="출처" className="flex max-w-full overflow-x-auto rounded-lg bg-muted p-1">
               {(["all", ...VENDORS] as const).map((v) => {
                 const n = v === "all" ? part.candidates.length : part.candidates.filter((c) => c.vendor === v).length;
                 if (!n) return null;

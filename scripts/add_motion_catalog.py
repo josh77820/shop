@@ -2,7 +2,8 @@
 # 사용: python3 -I scripts/add_motion_catalog.py
 import json, os, re
 
-VENDORS = {"magicui": ".vendor-config/magicui.json", "cult": ".vendor-config/cult.json", "eldora": ".vendor-config/eldora.json"}
+VENDORS = {"magicui": ".vendor-config/magicui.json", "cult": ".vendor-config/cult.json", "eldora": ".vendor-config/eldora.json",
+           "aceternity": ".vendor-config/aceternity.json", "reactbits": ".vendor-config/react-bits.json"}
 
 # 새 부품: (id, 이름, 묶음, 설명)
 NEW = [
@@ -30,6 +31,35 @@ NEW = [
 
 # 이름 규칙 → 부품 id (위에서부터 먼저 맞는 것)
 RULES = [
+    (r"cursor|crosshair|magnet|follow", "pointer-effect"),
+    (r"click-spark|splash", "celebrate"),
+    (r"count-up|^counter$", "number-motion"),
+    (r"logo-loop|infinite-moving|3d-marquee|infinite-scroll", "marquee"),
+    (r"rotating-text|text-type|text-pressure|text-cursor|flip-words|typewriter", "text-cycle"),
+    (r"split-text|blur-text|circular-text|fuzzy-text|true-focus|text-generate|text-reveal-card|scrambled|ascii-text|curved-loop|variable-proximity|scroll-float|scroll-reveal-text|falling-text|encrypt|text-hover|colorful-text|container-text-flip|layout-text-flip|pointer-highlight|hero-highlight", "text-enter"),
+    (r"shiny-text|decrypted|glitch|gradient-text|cover$", "text-accent"),
+    (r"star-border|electric-border|moving-border|hover-border|glowing", "border-effect"),
+    (r"scroll-stack|scroll-velocity|scroll-reveal|sticky-scroll|container-scroll|tracing-beam|parallax|macbook-scroll|scroll", "scroll-effect"),
+    (r"aurora|silk|galaxy|particles|waves|beams|lightning|plasma|iridescence|threads|orb|ballpit|grid-distortion|squares|hyperspeed|liquid|prism|lines|balatro|faulty|dark-veil|light-rays|meteors|sparkles|spotlight|lamp|wavy|vortex|boxes|shooting-stars|stars|noise|gradient-animation|background|canvas-reveal|dot-grid|grid-motion|letter-glitch|ripple|shape-blur|ribbons|metaballs|pixel-blast|color-bends|beams|evervault|vanish", "bg-effect"),
+    (r"gooey-nav|pill-nav|card-nav|staggered-menu|flowing-menu|bubble-menu|navbar|floating-dock|^dock$|sidebar|notch|infinite-menu", "dock"),
+    (r"gallery|masonry|carousel|images-slider|stack|focus-cards|layout-grid|apple-cards|draggable", "carousel"),
+    (r"spotlight-card|tilted-card|profile-card|pixel-card|3d-card|wobble|glare|card|pin$|bento|lens", "card"),
+    (r"animated-content|fade-content|animated-list|stagger", "text-enter"),
+    (r"world-map", "globe-map"),
+    (r"link-preview", "popover"),
+    (r"sticky-banner", "alert"),
+    (r"direction-aware-hover|moving-line", "pointer-effect"),
+    (r"squiggly-text|canvas-text|colourful-text|text-flipping-board|ascii-art", "text-accent"),
+    (r"chromatic-image|pixelated-canvas|svg-mask|webcam|scales", "media"),
+    (r"features-section", "illustration"),
+    (r"timeline", "timeline"),
+    (r"tooltip", "tooltip"),
+    (r"modal", "dialog"),
+    (r"loader", "progress"),
+    (r"testimonial", "marquee"),
+    (r"compare", "media"),
+    (r"file-upload", "file-upload"),
+    (r"code-block", "code-editor"),
     (r"theme-toggler", "theme-toggle"),
     (r"number-ticker|rolling-number|timer", "number-motion"),
     (r"marquee|scroll-based-velocity|logo-carousel|logo-timeline|tweet-grid|testimonal-slider|integrations|animated-frameworks", "marquee"),
@@ -82,6 +112,26 @@ RULES = [
     (r"gateway|illustration|marketing|organic|morph-surface|hero", "illustration"),
 ]
 
+# 이름 규칙으로 못 고르는 것(주로 React Bits) — 이름 그대로 지정
+EXACT = {}
+for pid, names in {
+    "text-accent": "ASCIIText DepthText EchoText FoldText MaskedHeading ParticleText StrokeText TechText WarpText Shuffle",
+    "text-cycle": "SplitFlapText TextLoop",
+    "bg-effect": "AeroShards Antigravity CRTWarp ChromaGrid Cubes DriftWall ElasticMesh EvilEye Ferrofluid FluidGlass GhostFibers GlassSurface GradientASCII GradientBlinds Grainient GridScan InfiniteSpiral LaserFlow LightPillar LightTunnel Lightfall MagicRings MetaBalls MetallicPaint MoltenMetal PixelSnow SideRays Strands CrystalizedBall ShapeGrid Scanner ElectricLogo ModelViewer Lanyard PaperCrumple MicroSlats",
+    "media": "HalftoneReveal PixelTransition PixelSwap RefineFrame Shredder StickerPeel TearTicket",
+    "pointer-effect": "ImageTrail PixelTrail",
+    "carousel": "FlyingPosters",
+    "border-effect": "BorderGlow",
+    "input": "ElasticSlider MorphSlider WakeSlider SlideCommit",
+    "radio-group": "JellyRadio", "checkbox": "SpringCheck", "switch": "BellToggle", "select": "OptionWheel",
+    "thumb-feedback": "PeekRating PulseHeart", "stepper": "Stepper", "item": "SwipeRow Folder FolderFloat",
+    "badge": "StatusMark", "recorder": "CallChip VoicePill", "progress": "CometDial SloshGauge", "chart": "Radar",
+    "number-motion": "CodeSlots", "dropdown-menu": "BranchedMenu", "button": "GlassIcons",
+    "streaming-text": "ThoughtLine", "scroll-effect": "GradualBlur",
+}.items():
+    for n in names.split():
+        EXACT[n] = pid
+
 cat = json.load(open("lib/catalog.json"))
 have = {p["id"] for p in cat}
 for pid, name, group, desc in NEW:
@@ -94,12 +144,15 @@ for p in cat:
 unmatched = []
 for v, idx_path in VENDORS.items():
     meta = {x["name"]: x for x in json.load(open(idx_path))["items"]}
-    for f in sorted(os.listdir(f"vendors/{v}/r")):
+    files = [f for f in sorted(os.listdir(f"vendors/{v}/r")) if f.endswith(".tsx") and re.search(r"-demo(-\d+)?\.tsx$|^features-section", f)]
+    if os.path.isdir(f"vendors/{v}/preview"):
+        files += sorted(f for f in os.listdir(f"vendors/{v}/preview") if f.endswith(".tsx"))
+    for f in files:
         n = f[:-4]
-        if not (f.endswith(".tsx") and re.search(r"-demo(-\d+)?$", n)):
-            continue
         base = re.sub(r"-demo(-\d+)?$", "", n)
-        pid = next((p for r, p in RULES if re.search(r, base)), None)
+        base = re.sub(r"-TS-TW$", "", base)
+        base = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", base).lower()
+        pid = EXACT.get(n) or next((p for r, p in RULES if re.search(r, base)), None)
         if not pid:
             unmatched.append(f"{v}/{n}")
             pid = "illustration"

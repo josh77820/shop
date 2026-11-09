@@ -27,8 +27,10 @@ for f in glob.glob("components/examples/c-*.tsx"):
     paths["reui/" + os.path.basename(f)[:-4]] = f
 for f in glob.glob("vendors/dice/examples/*.tsx"):
     paths["dice/" + os.path.basename(f)[:-4]] = f
-for v in ("magicui", "cult", "eldora"):
-    for f in glob.glob(f"vendors/{v}/r/*-demo*.tsx"):
+for v in ("magicui", "cult", "eldora", "aceternity", "reactbits"):
+    for f in glob.glob(f"vendors/{v}/r/*-demo*.tsx") + glob.glob(f"vendors/{v}/r/features-section*.tsx"):
+        paths[f"{v}/" + os.path.basename(f)[:-4]] = f
+    for f in glob.glob(f"vendors/{v}/preview/*.tsx"):  # scripts/gen_wrappers.py 가 만든 감싸개
         paths[f"{v}/" + os.path.basename(f)[:-4]] = f
 lines = [
     "// 생성 파일: scripts/gen_previews.py. 손으로 고치지 않는다.",
@@ -47,7 +49,7 @@ for k in sorted(keys):
 lines.append("};")
 broken = sorted(broken_list)
 lines.append(f"export const broken: string[] = {json.dumps(broken)};")
-lines.append(f"export const sourcePaths: Record<string, string> = {json.dumps({k: paths[k] for k in keys if k in paths}, ensure_ascii=False)};")
+lines.append(f"export const sourcePaths: Record<string, string> = {json.dumps({k: paths[k].replace("/preview/", "/r/") for k in keys if k in paths}, ensure_ascii=False)};")
 open("lib/previews.generated.ts", "w").write("\n".join(lines) + "\n")
 print(f"previews {n}/{len(keys)} broken {len(broken)} (오류 파일 {len(err_files)})")
 missing = sorted(keys - set(paths))
