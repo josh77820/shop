@@ -5,7 +5,7 @@ import { BackgroundCubesGrid } from "@/vendors/aceternity/r/background-cubes-gri
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <BackgroundCubesGrid  />
+      <BackgroundCubesGrid />
     </div>
   );
 }

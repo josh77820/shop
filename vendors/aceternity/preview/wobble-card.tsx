@@ -5,7 +5,7 @@ import { WobbleCard } from "@/vendors/aceternity/r/wobble-card";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <WobbleCard >
+      <WobbleCard>
         <span className="text-2xl font-semibold">Design in motion</span>
       </WobbleCard>
     </div>

@@ -5,7 +5,7 @@ import Radar from "@/vendors/reactbits/r/Radar";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Radar  />
+      <Radar />
     </div>
   );
 }

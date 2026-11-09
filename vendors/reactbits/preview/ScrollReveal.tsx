@@ -5,7 +5,7 @@ import ScrollReveal from "@/vendors/reactbits/r/ScrollReveal";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <ScrollReveal >
+      <ScrollReveal>
         <span className="text-2xl font-semibold">Design in motion</span>
       </ScrollReveal>
     </div>

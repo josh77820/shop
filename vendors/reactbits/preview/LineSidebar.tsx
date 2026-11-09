@@ -5,7 +5,7 @@ import LineSidebar from "@/vendors/reactbits/r/LineSidebar";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <LineSidebar  />
+      <LineSidebar />
     </div>
   );
 }

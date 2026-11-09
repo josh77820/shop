@@ -5,7 +5,7 @@ import ScrollFloat from "@/vendors/reactbits/r/ScrollFloat";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <ScrollFloat >
+      <ScrollFloat>
         <span className="text-2xl font-semibold">Design in motion</span>
       </ScrollFloat>
     </div>

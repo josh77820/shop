@@ -5,7 +5,7 @@ import { ModalProvider } from "@/vendors/aceternity/r/animated-modal";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <ModalProvider >
+      <ModalProvider>
         <span className="text-2xl font-semibold">Design in motion</span>
       </ModalProvider>
     </div>

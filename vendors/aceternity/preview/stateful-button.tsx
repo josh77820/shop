@@ -5,7 +5,7 @@ import { Button } from "@/vendors/aceternity/r/stateful-button";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Button >
+      <Button>
         <span className="text-2xl font-semibold">Design in motion</span>
       </Button>
     </div>

@@ -5,7 +5,7 @@ import { NoiseBackground } from "@/vendors/aceternity/r/noise-background";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <NoiseBackground >
+      <NoiseBackground>
         <span className="text-2xl font-semibold">Design in motion</span>
       </NoiseBackground>
     </div>

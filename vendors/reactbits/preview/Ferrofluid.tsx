@@ -5,7 +5,7 @@ import Ferrofluid from "@/vendors/reactbits/r/Ferrofluid";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Ferrofluid  />
+      <Ferrofluid />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import SloshGauge from "@/vendors/reactbits/r/SloshGauge";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <SloshGauge  />
+      <SloshGauge />
     </div>
   );
 }

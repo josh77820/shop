@@ -5,7 +5,7 @@ import GridMotion from "@/vendors/reactbits/r/GridMotion";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <GridMotion  />
+      <GridMotion />
     </div>
   );
 }

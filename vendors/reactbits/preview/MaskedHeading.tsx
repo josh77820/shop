@@ -5,7 +5,7 @@ import MaskedHeading from "@/vendors/reactbits/r/MaskedHeading";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <MaskedHeading  />
+      <MaskedHeading />
     </div>
   );
 }

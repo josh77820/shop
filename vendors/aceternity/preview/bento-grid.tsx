@@ -5,7 +5,7 @@ import { BentoGrid } from "@/vendors/aceternity/r/bento-grid";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <BentoGrid >
+      <BentoGrid>
         <span className="text-2xl font-semibold">Design in motion</span>
       </BentoGrid>
     </div>

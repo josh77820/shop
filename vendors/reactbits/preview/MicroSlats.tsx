@@ -5,7 +5,7 @@ import MicroSlats from "@/vendors/reactbits/r/MicroSlats";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <MicroSlats  />
+      <MicroSlats />
     </div>
   );
 }

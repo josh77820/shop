@@ -5,7 +5,7 @@ import { LoaderOne } from "@/vendors/aceternity/r/loader";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <LoaderOne  />
+      <LoaderOne />
     </div>
   );
 }

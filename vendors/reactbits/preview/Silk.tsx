@@ -5,7 +5,7 @@ import Silk from "@/vendors/reactbits/r/Silk";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Silk  />
+      <Silk />
     </div>
   );
 }

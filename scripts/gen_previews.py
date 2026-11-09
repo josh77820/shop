@@ -40,8 +40,9 @@ lines = [
 ]
 n = 0
 broken_list = []
+runtime_broken = {l.strip() for l in open(".vendor-config/runtime-broken.txt") if l.strip() and not l.startswith("#")} if os.path.exists(".vendor-config/runtime-broken.txt") else set()
 for k in sorted(keys):
-    if k in paths and is_broken(paths[k]):
+    if k in paths and (k in runtime_broken or is_broken(paths[k])):
         broken_list.append(k)
         continue
     if k in paths:

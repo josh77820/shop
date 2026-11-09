@@ -5,7 +5,7 @@ import LampDemo from "@/vendors/aceternity/r/lamp";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <LampDemo  />
+      <LampDemo />
     </div>
   );
 }

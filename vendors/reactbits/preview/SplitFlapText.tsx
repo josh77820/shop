@@ -5,7 +5,7 @@ import SplitFlapText from "@/vendors/reactbits/r/SplitFlapText";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <SplitFlapText  />
+      <SplitFlapText />
     </div>
   );
 }

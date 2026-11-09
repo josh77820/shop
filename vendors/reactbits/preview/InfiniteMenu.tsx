@@ -5,7 +5,7 @@ import InfiniteMenu from "@/vendors/reactbits/r/InfiniteMenu";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <InfiniteMenu  />
+      <InfiniteMenu />
     </div>
   );
 }

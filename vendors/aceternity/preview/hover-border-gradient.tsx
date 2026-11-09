@@ -5,7 +5,7 @@ import { HoverBorderGradient } from "@/vendors/aceternity/r/hover-border-gradien
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <HoverBorderGradient  />
+      <HoverBorderGradient />
     </div>
   );
 }

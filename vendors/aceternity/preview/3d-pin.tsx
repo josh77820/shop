@@ -5,7 +5,7 @@ import { PinContainer } from "@/vendors/aceternity/r/3d-pin";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <PinContainer >
+      <PinContainer>
         <span className="text-2xl font-semibold">Design in motion</span>
       </PinContainer>
     </div>

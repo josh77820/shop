@@ -5,7 +5,7 @@ import Waves from "@/vendors/reactbits/r/Waves";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Waves  />
+      <Waves />
     </div>
   );
 }

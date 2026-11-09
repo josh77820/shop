@@ -5,7 +5,7 @@ import { AuroraBackground } from "@/vendors/aceternity/r/aurora-background";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <AuroraBackground >
+      <AuroraBackground>
         <span className="text-2xl font-semibold">Design in motion</span>
       </AuroraBackground>
     </div>

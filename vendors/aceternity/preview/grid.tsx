@@ -5,7 +5,7 @@ import GridBackgroundPreview from "@/vendors/aceternity/r/grid";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <GridBackgroundPreview  />
+      <GridBackgroundPreview />
     </div>
   );
 }

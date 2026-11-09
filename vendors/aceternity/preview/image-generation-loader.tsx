@@ -5,7 +5,7 @@ import { ImageGenerationLoader } from "@/vendors/aceternity/r/image-generation-l
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <ImageGenerationLoader  />
+      <ImageGenerationLoader />
     </div>
   );
 }

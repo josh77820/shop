@@ -5,7 +5,7 @@ import WakeSlider from "@/vendors/reactbits/r/WakeSlider";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <WakeSlider  />
+      <WakeSlider />
     </div>
   );
 }

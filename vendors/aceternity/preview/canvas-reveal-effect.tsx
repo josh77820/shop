@@ -5,7 +5,7 @@ import { CanvasRevealEffect } from "@/vendors/aceternity/r/canvas-reveal-effect"
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <CanvasRevealEffect  />
+      <CanvasRevealEffect />
     </div>
   );
 }

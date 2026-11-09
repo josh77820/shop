@@ -5,7 +5,7 @@ import FlyingPosters from "@/vendors/reactbits/r/FlyingPosters";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <FlyingPosters  />
+      <FlyingPosters />
     </div>
   );
 }

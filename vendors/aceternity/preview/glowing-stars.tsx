@@ -5,7 +5,7 @@ import { GlowingStarsBackgroundCard } from "@/vendors/aceternity/r/glowing-stars
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <GlowingStarsBackgroundCard >
+      <GlowingStarsBackgroundCard>
         <span className="text-2xl font-semibold">Design in motion</span>
       </GlowingStarsBackgroundCard>
     </div>

@@ -5,7 +5,7 @@ import { FileUpload } from "@/vendors/aceternity/r/file-upload";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <FileUpload  />
+      <FileUpload />
     </div>
   );
 }

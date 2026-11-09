@@ -5,7 +5,7 @@ import { ScrollStackItem } from "@/vendors/reactbits/r/ScrollStack";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <ScrollStackItem  />
+      <ScrollStackItem />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { SparklesCore } from "@/vendors/aceternity/r/sparkles";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <SparklesCore  />
+      <SparklesCore />
     </div>
   );
 }

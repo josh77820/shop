@@ -5,7 +5,7 @@ import ClickSpark from "@/vendors/reactbits/r/ClickSpark";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <ClickSpark >
+      <ClickSpark>
         <span className="text-2xl font-semibold">Design in motion</span>
       </ClickSpark>
     </div>

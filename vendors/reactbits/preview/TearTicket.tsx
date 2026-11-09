@@ -5,7 +5,7 @@ import TearTicket from "@/vendors/reactbits/r/TearTicket";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <TearTicket >
+      <TearTicket>
         <span className="text-2xl font-semibold">Design in motion</span>
       </TearTicket>
     </div>

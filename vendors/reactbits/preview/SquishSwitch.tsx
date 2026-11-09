@@ -5,7 +5,7 @@ import SquishSwitch from "@/vendors/reactbits/r/SquishSwitch";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <SquishSwitch  />
+      <SquishSwitch />
     </div>
   );
 }

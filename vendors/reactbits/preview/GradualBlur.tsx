@@ -5,7 +5,7 @@ import GradualBlur from "@/vendors/reactbits/r/GradualBlur";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <GradualBlur  />
+      <GradualBlur />
     </div>
   );
 }

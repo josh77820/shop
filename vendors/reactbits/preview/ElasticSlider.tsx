@@ -5,7 +5,7 @@ import ElasticSlider from "@/vendors/reactbits/r/ElasticSlider";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <ElasticSlider  />
+      <ElasticSlider />
     </div>
   );
 }

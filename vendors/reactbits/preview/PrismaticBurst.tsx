@@ -5,7 +5,7 @@ import PrismaticBurst from "@/vendors/reactbits/r/PrismaticBurst";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <PrismaticBurst  />
+      <PrismaticBurst />
     </div>
   );
 }

@@ -2,7 +2,7 @@
 # vendors/<vendor>/r/<이름>.tsx → vendors/<vendor>/preview/<이름>.tsx
 # 필수 props 중 견본을 만들 수 없는 타입(객체 배열 등)이 있으면 감싸개를 만들지 않고 목록에 남긴다.
 # 사용: python3 -I scripts/gen_wrappers.py reactbits aceternity
-import os, re, sys, json
+import os, re, sys, json, shutil
 
 IMG = "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=70"
 # 같은 주소가 여러 번 들어가면 key 가 겹치므로 배열에는 서로 다른 사진을 넣는다(레지스트리 예시에 쓰인 주소)
@@ -38,6 +38,8 @@ def sample(key, typ, src="", depth=0):
     if t in ("string",) or re.fullmatch(r"(['\"][^'\"]*['\"]\s*\|?\s*)+", t):
         if re.fullmatch(r"(['\"][^'\"]*['\"]\s*\|?\s*)+", t):
             return re.match(r"\s*(['\"][^'\"]*['\"])", t).group(1)
+        if any(w in k for w in ("model", "gltf", "glb", "font", "json", "hdr", "env")):
+            return None  # 3D 모델·글꼴 파일 주소는 견본을 만들 수 없다
         if any(w in k for w in ("src", "image", "img", "url", "photo", "avatar")):
             return json.dumps(IMG)
         if "href" in k or "link" in k:
@@ -76,6 +78,15 @@ def obj_sample(body, src, depth):
                        "content": "Content __N__"}[k.lower()] + '"'
         if k.lower() in ("id", "value", "key") and v == "100":
             v = "__N__"
+        # 배열 안 객체끼리 글자 값이 같으면 key 가 겹치므로 번호를 붙인다
+        if k.lower() in ("id", "key", "value", "slug") and v.startswith('"'):
+            v = f'"{k.lower()}-__N__"'
+        elif v == '"#"':
+            v = '"#item-__N__"'
+        elif v.startswith('"') and "__N__" not in v and not v.startswith(('"http', '"#')):
+            v = v[:-1] + ' __N__"'
+        elif v.startswith("<span") and "__N__" not in v:
+            v = v.replace("Design in motion</span>", "Item __N__</span>")
         fields.append(f"{k}: {v}")
     return "{ " + ", ".join(fields) + " }"
 
@@ -157,12 +168,16 @@ skipped = {}
 made = 0
 for vendor in sys.argv[1:]:
     src_dir, out_dir = f"vendors/{vendor}/r", f"vendors/{vendor}/preview"
+    shutil.rmtree(out_dir, ignore_errors=True)  # 건너뛴 부품의 옛 감싸개가 남지 않게
     os.makedirs(out_dir, exist_ok=True)
     for f in sorted(os.listdir(src_dir)):
         if not f.endswith(".tsx") or f.startswith("use-") or re.search(r"-demo(-\d+)?\.tsx$|^cards-demo|^features-section", f):
             continue
         base = f[:-4]
         src = open(f"{src_dir}/{f}").read()
+        if re.search(r"useGLTF|GLTFLoader|FBXLoader|OBJLoader", src):
+            skipped[f"{vendor}/{base}"] = "3D 모델 파일이 있어야 그려짐"
+            continue
         comp, is_default = main_export(src, base)
         if not comp:
             skipped[f"{vendor}/{base}"] = "내보낸 부품 없음"
@@ -174,15 +189,18 @@ for vendor in sys.argv[1:]:
             if k == "children":
                 continue
             v = sample(k, t, src)
-            (props.append(f"{k}={{{v}}}") if v else bad.append(f"{k}: {t[:40]}"))
+            (props.append(f"{k}: {v}") if v else bad.append(f"{k}: {t[:40]}"))
         if bad:
             skipped[f"{vendor}/{base}"] = "견본 못 만든 필수 props: " + ", ".join(bad)
             continue
         imp = f'import {comp} from "@/vendors/{vendor}/r/{base}";' if is_default else f'import {{ {comp} }} from "@/vendors/{vendor}/r/{base}";'
         needs_children = re.search(r"\bchildren\b", block) is not None
-        inner = f"<{comp} {' '.join(props)}>\n        <span className=\"text-2xl font-semibold\">Design in motion</span>\n      </{comp}>" if needs_children else f"<{comp} {' '.join(props)} />"
+        # props 는 함수 밖 상수로 둔다. 안에 두면 렌더마다 새 배열이 되어 useEffect 의존성이 계속 바뀌고 무한 갱신이 난다.
+        spread = " {...PROPS}" if props else ""
+        inner = f"<{comp}{spread}>\n        <span className=\"text-2xl font-semibold\">Design in motion</span>\n      </{comp}>" if needs_children else f"<{comp}{spread} />"
+        const = f"const PROPS = {{ {', '.join(props)} }};\n\n" if props else ""
         open(f"{out_dir}/{base}.tsx", "w").write(
-            f'"use client";\n// 생성 파일: scripts/gen_wrappers.py. 필수 props 에 견본 값만 넣어 그린다.\n{imp}\n\n'
+            f'"use client";\n// 생성 파일: scripts/gen_wrappers.py. 필수 props 에 견본 값만 넣어 그린다.\n{imp}\n\n{const}'
             f"export default function Preview() {{\n  return (\n    <div className=\"relative flex h-64 w-full items-center justify-center overflow-hidden\">\n      {inner}\n    </div>\n  );\n}}\n"
         )
         made += 1

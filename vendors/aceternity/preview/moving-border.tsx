@@ -5,7 +5,7 @@ import { MovingBorder } from "@/vendors/aceternity/r/moving-border";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <MovingBorder >
+      <MovingBorder>
         <span className="text-2xl font-semibold">Design in motion</span>
       </MovingBorder>
     </div>

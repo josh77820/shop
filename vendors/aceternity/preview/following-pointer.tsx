@@ -5,7 +5,7 @@ import { FollowerPointerCard } from "@/vendors/aceternity/r/following-pointer";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <FollowerPointerCard >
+      <FollowerPointerCard>
         <span className="text-2xl font-semibold">Design in motion</span>
       </FollowerPointerCard>
     </div>

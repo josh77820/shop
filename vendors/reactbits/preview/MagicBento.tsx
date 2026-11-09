@@ -5,7 +5,7 @@ import MagicBento from "@/vendors/reactbits/r/MagicBento";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <MagicBento  />
+      <MagicBento />
     </div>
   );
 }

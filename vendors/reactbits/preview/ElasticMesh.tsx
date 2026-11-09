@@ -5,7 +5,7 @@ import ElasticMesh from "@/vendors/reactbits/r/ElasticMesh";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <ElasticMesh  />
+      <ElasticMesh />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import Hyperspeed from "@/vendors/reactbits/r/Hyperspeed";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Hyperspeed  />
+      <Hyperspeed />
     </div>
   );
 }

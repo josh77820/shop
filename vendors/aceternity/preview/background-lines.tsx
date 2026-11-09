@@ -5,7 +5,7 @@ import { BackgroundLines } from "@/vendors/aceternity/r/background-lines";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <BackgroundLines >
+      <BackgroundLines>
         <span className="text-2xl font-semibold">Design in motion</span>
       </BackgroundLines>
     </div>

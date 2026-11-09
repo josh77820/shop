@@ -5,7 +5,7 @@ import Globe3D from "@/vendors/aceternity/r/3d-globe";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Globe3D  />
+      <Globe3D />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { CometCard } from "@/vendors/aceternity/r/comet-card";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <CometCard >
+      <CometCard>
         <span className="text-2xl font-semibold">Design in motion</span>
       </CometCard>
     </div>

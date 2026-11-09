@@ -5,7 +5,7 @@ import Ribbons from "@/vendors/reactbits/r/Ribbons";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Ribbons  />
+      <Ribbons />
     </div>
   );
 }

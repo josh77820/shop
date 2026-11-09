@@ -5,7 +5,7 @@ import TextPressure from "@/vendors/reactbits/r/TextPressure";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <TextPressure  />
+      <TextPressure />
     </div>
   );
 }

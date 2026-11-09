@@ -5,7 +5,7 @@ import ParticleText from "@/vendors/reactbits/r/ParticleText";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <ParticleText  />
+      <ParticleText />
     </div>
   );
 }

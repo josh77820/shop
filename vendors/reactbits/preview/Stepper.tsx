@@ -5,7 +5,7 @@ import Stepper from "@/vendors/reactbits/r/Stepper";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Stepper >
+      <Stepper>
         <span className="text-2xl font-semibold">Design in motion</span>
       </Stepper>
     </div>

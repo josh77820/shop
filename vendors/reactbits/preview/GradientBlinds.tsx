@@ -5,7 +5,7 @@ import GradientBlinds from "@/vendors/reactbits/r/GradientBlinds";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <GradientBlinds  />
+      <GradientBlinds />
     </div>
   );
 }

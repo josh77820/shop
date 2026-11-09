@@ -5,7 +5,7 @@ import BlurText from "@/vendors/reactbits/r/BlurText";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <BlurText  />
+      <BlurText />
     </div>
   );
 }

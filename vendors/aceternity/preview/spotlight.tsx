@@ -5,7 +5,7 @@ import { Spotlight } from "@/vendors/aceternity/r/spotlight";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Spotlight  />
+      <Spotlight />
     </div>
   );
 }

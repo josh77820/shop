@@ -5,7 +5,7 @@ import Carousel from "@/vendors/reactbits/r/Carousel";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Carousel  />
+      <Carousel />
     </div>
   );
 }

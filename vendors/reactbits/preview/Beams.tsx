@@ -5,7 +5,7 @@ import Beams from "@/vendors/reactbits/r/Beams";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Beams  />
+      <Beams />
     </div>
   );
 }

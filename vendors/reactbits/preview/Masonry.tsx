@@ -5,7 +5,7 @@ import Masonry from "@/vendors/reactbits/r/Masonry";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Masonry  />
+      <Masonry />
     </div>
   );
 }

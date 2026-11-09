@@ -5,7 +5,7 @@ import { BackgroundBeams } from "@/vendors/aceternity/r/background-beams";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <BackgroundBeams  />
+      <BackgroundBeams />
     </div>
   );
 }

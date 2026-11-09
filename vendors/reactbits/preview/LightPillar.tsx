@@ -5,7 +5,7 @@ import LightPillar from "@/vendors/reactbits/r/LightPillar";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <LightPillar  />
+      <LightPillar />
     </div>
   );
 }

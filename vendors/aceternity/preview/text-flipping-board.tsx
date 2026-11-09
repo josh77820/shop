@@ -5,7 +5,7 @@ import { TextFlippingBoard } from "@/vendors/aceternity/r/text-flipping-board";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <TextFlippingBoard  />
+      <TextFlippingBoard />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import PixelSnow from "@/vendors/reactbits/r/PixelSnow";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <PixelSnow  />
+      <PixelSnow />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import SwarmCursor from "@/vendors/reactbits/r/SwarmCursor";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <SwarmCursor >
+      <SwarmCursor>
         <span className="text-2xl font-semibold">Design in motion</span>
       </SwarmCursor>
     </div>

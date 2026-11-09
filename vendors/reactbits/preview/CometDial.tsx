@@ -5,7 +5,7 @@ import CometDial from "@/vendors/reactbits/r/CometDial";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <CometDial  />
+      <CometDial />
     </div>
   );
 }

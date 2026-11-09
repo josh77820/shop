@@ -5,7 +5,7 @@ import GlassIcons from "@/vendors/reactbits/r/GlassIcons";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <GlassIcons  />
+      <GlassIcons />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { ButtonsCard } from "@/vendors/aceternity/r/tailwindcss-buttons";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <ButtonsCard >
+      <ButtonsCard>
         <span className="text-2xl font-semibold">Design in motion</span>
       </ButtonsCard>
     </div>

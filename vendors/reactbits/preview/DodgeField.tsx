@@ -5,7 +5,7 @@ import DodgeField from "@/vendors/reactbits/r/DodgeField";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <DodgeField >
+      <DodgeField>
         <span className="text-2xl font-semibold">Design in motion</span>
       </DodgeField>
     </div>

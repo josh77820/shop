@@ -5,7 +5,7 @@ import MoltenMetal from "@/vendors/reactbits/r/MoltenMetal";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <MoltenMetal  />
+      <MoltenMetal />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import CursorGrid from "@/vendors/reactbits/r/CursorGrid";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <CursorGrid >
+      <CursorGrid>
         <span className="text-2xl font-semibold">Design in motion</span>
       </CursorGrid>
     </div>

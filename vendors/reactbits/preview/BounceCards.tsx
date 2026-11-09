@@ -5,7 +5,7 @@ import BounceCards from "@/vendors/reactbits/r/BounceCards";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <BounceCards  />
+      <BounceCards />
     </div>
   );
 }

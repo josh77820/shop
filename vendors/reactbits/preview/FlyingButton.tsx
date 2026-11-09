@@ -5,7 +5,7 @@ import FlyingButton from "@/vendors/reactbits/r/FlyingButton";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <FlyingButton >
+      <FlyingButton>
         <span className="text-2xl font-semibold">Design in motion</span>
       </FlyingButton>
     </div>

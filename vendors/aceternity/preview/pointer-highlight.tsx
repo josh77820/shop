@@ -5,7 +5,7 @@ import { PointerHighlight } from "@/vendors/aceternity/r/pointer-highlight";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <PointerHighlight >
+      <PointerHighlight>
         <span className="text-2xl font-semibold">Design in motion</span>
       </PointerHighlight>
     </div>

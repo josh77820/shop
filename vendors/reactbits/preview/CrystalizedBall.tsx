@@ -5,7 +5,7 @@ import CrystalizedBall from "@/vendors/reactbits/r/CrystalizedBall";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <CrystalizedBall  />
+      <CrystalizedBall />
     </div>
   );
 }

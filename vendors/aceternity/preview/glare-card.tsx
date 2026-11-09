@@ -5,7 +5,7 @@ import { GlareCard } from "@/vendors/aceternity/r/glare-card";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <GlareCard >
+      <GlareCard>
         <span className="text-2xl font-semibold">Design in motion</span>
       </GlareCard>
     </div>

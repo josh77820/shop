@@ -5,7 +5,7 @@ import ShapeBlur from "@/vendors/reactbits/r/ShapeBlur";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <ShapeBlur >
+      <ShapeBlur>
         <span className="text-2xl font-semibold">Design in motion</span>
       </ShapeBlur>
     </div>

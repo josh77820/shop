@@ -5,7 +5,7 @@ import SlicedWaves from "@/vendors/reactbits/r/SlicedWaves";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <SlicedWaves  />
+      <SlicedWaves />
     </div>
   );
 }

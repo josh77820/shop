@@ -5,7 +5,7 @@ import { MagneticButton } from "@/vendors/aceternity/r/magnetic-button";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <MagneticButton >
+      <MagneticButton>
         <span className="text-2xl font-semibold">Design in motion</span>
       </MagneticButton>
     </div>

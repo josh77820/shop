@@ -5,7 +5,7 @@ import HoloCard from "@/vendors/reactbits/r/HoloCard";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <HoloCard  />
+      <HoloCard />
     </div>
   );
 }

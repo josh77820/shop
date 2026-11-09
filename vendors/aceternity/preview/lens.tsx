@@ -5,7 +5,7 @@ import { Lens } from "@/vendors/aceternity/r/lens";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Lens >
+      <Lens>
         <span className="text-2xl font-semibold">Design in motion</span>
       </Lens>
     </div>

@@ -5,7 +5,7 @@ import ScrollExpand from "@/vendors/reactbits/r/ScrollExpand";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <ScrollExpand >
+      <ScrollExpand>
         <span className="text-2xl font-semibold">Design in motion</span>
       </ScrollExpand>
     </div>

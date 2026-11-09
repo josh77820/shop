@@ -4,5 +4,6 @@
  "aceternity/input": "내보낸 부품 없음",
  "aceternity/label": "내보낸 부품 없음",
  "reactbits/LogoLoop": "견본 못 만든 필수 props: logos: LogoItem[]",
+ "reactbits/ModelViewer": "3D 모델 파일이 있어야 그려짐",
  "reactbits/RubberSegment": "견본 못 만든 필수 props: items: RubberSegmentItem[]"
 }

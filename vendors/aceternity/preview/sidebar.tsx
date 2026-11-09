@@ -5,7 +5,7 @@ import { Sidebar } from "@/vendors/aceternity/r/sidebar";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Sidebar >
+      <Sidebar>
         <span className="text-2xl font-semibold">Design in motion</span>
       </Sidebar>
     </div>

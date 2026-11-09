@@ -5,7 +5,7 @@ import SpecularButton from "@/vendors/reactbits/r/SpecularButton";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <SpecularButton >
+      <SpecularButton>
         <span className="text-2xl font-semibold">Design in motion</span>
       </SpecularButton>
     </div>

@@ -5,7 +5,7 @@ import CurvedLoop from "@/vendors/reactbits/r/CurvedLoop";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <CurvedLoop  />
+      <CurvedLoop />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import FadeContent from "@/vendors/reactbits/r/FadeContent";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <FadeContent >
+      <FadeContent>
         <span className="text-2xl font-semibold">Design in motion</span>
       </FadeContent>
     </div>

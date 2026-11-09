@@ -5,7 +5,7 @@ import Magnet from "@/vendors/reactbits/r/Magnet";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <Magnet >
+      <Magnet>
         <span className="text-2xl font-semibold">Design in motion</span>
       </Magnet>
     </div>

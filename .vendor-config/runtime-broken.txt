@@ -1,0 +1,4 @@
+# 화면에서 열면 런타임 오류가 나는 후보(받아 온 코드 쪽 문제). 미리보기에서 빼고 코드 보기만 둔다.
+aceternity/canvas-text
+aceternity/colourful-text
+aceternity/3d-globe

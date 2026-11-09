@@ -227,6 +227,9 @@ export default function Shop() {
                       {c.vendor === "craft" && c.desc && <p className="mt-1 text-xs text-muted-foreground">{c.desc}</p>}
                       <div className="mt-2 flex items-center gap-1.5">
                         <code className="flex-1 truncate text-[10px] text-muted-foreground">{c.name}</code>
+<a href={`/preview?key=${encodeURIComponent(c.key)}`} target="_blank" rel="noreferrer" className="rounded-md border bg-background px-2 py-1 text-xs transition-colors hover:bg-accent">
+                          크게
+                        </a>
                         <button onClick={() => setCode(c.key)} className="rounded-md border bg-background px-2 py-1 text-xs transition-colors hover:bg-accent">
                           코드
                         </button>

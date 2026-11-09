@@ -5,7 +5,7 @@ import FlowingMenu from "@/vendors/reactbits/r/FlowingMenu";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <FlowingMenu  />
+      <FlowingMenu />
     </div>
   );
 }

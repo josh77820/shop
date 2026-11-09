@@ -5,7 +5,7 @@ import FaultyTerminal from "@/vendors/reactbits/r/FaultyTerminal";
 export default function Preview() {
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden">
-      <FaultyTerminal  />
+      <FaultyTerminal />
     </div>
   );
 }
