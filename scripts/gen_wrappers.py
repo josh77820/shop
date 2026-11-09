@@ -7,7 +7,8 @@ import os, re, sys, json, shutil
 IMG = "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=70"
 # 같은 주소가 여러 번 들어가면 key 가 겹치므로 배열에는 서로 다른 사진을 넣는다(레지스트리 예시에 쓰인 주소)
 IMGS = [f"https://images.unsplash.com/photo-{i}?w=800&q=70" for i in (
-    "1500530855697-b586d89ba3ee", "1736606355698-5efdb410fe93", "1720048171230-c60d162f93a0", "1719937050517-68d4e2a1702e")]
+    "1500530855697-b586d89ba3ee", "1736606355698-5efdb410fe93", "1720048171230-c60d162f93a0", "1719937050517-68d4e2a1702e",
+    "1749738456487-2af715ab65ea", "1730326405863-c6fa7e499a6e", "1573790387438-4da905039392", "1555400038-63f5ba517a47")]
 
 
 def sample(key, typ, src="", depth=0):
@@ -27,7 +28,8 @@ def sample(key, typ, src="", depth=0):
             one = obj_sample(body, src, depth + 1)
             if one is None:
                 return None
-            return "[" + ", ".join(one.replace("__N__", str(i + 1)) for i in range(4)) + "]"
+            one = one.replace(json.dumps(IMG), '"__IMG__"')
+            return "[" + ", ".join(one.replace("__N__", str(i + 1)).replace("__IMG__", IMGS[i]) for i in range(4)) + "]"
     if t.startswith("{") and t.endswith("}") and depth < 2:
         return obj_sample(t[1:-1], src, depth + 1)
     if re.fullmatch(r"\w+", t) and t[0].isupper() and depth < 2:

@@ -187,7 +187,7 @@ export default function Shop() {
                       setVend(v);
                       setLimit(PAGE);
                     }}
-                    className={`flex items-center gap-1.5 rounded-md px-3 py-1 text-sm transition-colors ${on ? "bg-background font-medium shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+                    className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1 text-sm transition-colors ${on ? "bg-background font-medium shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
                   >
                     {v !== "all" && <span className={`size-1.5 rounded-full ${VENDOR[v].dot}`} aria-hidden />}
                     {v === "all" ? "전체" : VENDOR[v].label}

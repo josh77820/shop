@@ -2,7 +2,7 @@
 // 생성 파일: scripts/gen_wrappers.py. 필수 props 에 견본 값만 넣어 그린다.
 import { FocusCards } from "@/vendors/aceternity/r/focus-cards";
 
-const PROPS = { cards: [{ title: "Title 1", src: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=70" }, { title: "Title 2", src: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=70" }, { title: "Title 3", src: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=70" }, { title: "Title 4", src: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=70" }] };
+const PROPS = { cards: [{ title: "Title 1", src: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=70" }, { title: "Title 2", src: "https://images.unsplash.com/photo-1736606355698-5efdb410fe93?w=800&q=70" }, { title: "Title 3", src: "https://images.unsplash.com/photo-1720048171230-c60d162f93a0?w=800&q=70" }, { title: "Title 4", src: "https://images.unsplash.com/photo-1719937050517-68d4e2a1702e?w=800&q=70" }] };
 
 export default function Preview() {
   return (
